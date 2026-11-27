@@ -35,6 +35,15 @@ export default function PremiumGallery() {
                         }
                     );
                     console.log("✅ Premium upgrade confirmed:", confirmRes.data);
+                    setIsPremium(true);
+                    setShowAllImages(true);
+                    const rawUser = localStorage.getItem("user");
+                    if (rawUser) {
+                        const parsedUser = JSON.parse(rawUser);
+                        parsedUser.isPremium = true;
+                        localStorage.setItem("user", JSON.stringify(parsedUser));
+                        window.dispatchEvent(new Event("storage"));
+                    }
                 } catch (err) {
                     console.error("❌ Failed to confirm premium payment:", err);
                 }
@@ -83,26 +92,28 @@ export default function PremiumGallery() {
 
         const checkPremiumStatus = async () => {
             try {
-                const user = JSON.parse(localStorage.getItem("user"));
-                const authMethod = localStorage.getItem("loginMethod");
+                const rawUser = localStorage.getItem("user");
+                const user = rawUser ? JSON.parse(rawUser) : null;
+                const authMethod = localStorage.getItem("loginMethod") || (user?.email ? "email" : null);
 
                 let userId;
                 switch (authMethod) {
                     case 'google':
-                        userId = user?.googleId;
+                        userId = user?.googleId || user?.email;
                         break;
                     case 'github':
-                        userId = user?.githubId;
+                        userId = user?.githubId || user?.email;
                         break;
                     case 'discord':
-                        userId = user?.discordId;
+                        userId = user?.discordId || user?.email;
                         break;
                     case 'manual':
                     case 'email':
-                        userId = user?.email;
+                        userId = user?.email || user?._id;
                         break;
                     default:
-                        return;
+                        userId = user?.email || user?._id || user?.googleId || user?.githubId || user?.discordId;
+                        break;
                 }
 
                 if (!userId || !authMethod) return;
@@ -118,6 +129,11 @@ export default function PremiumGallery() {
                 if (res.data.premium) {
                     setIsPremium(true);
                     setShowAllImages(true);
+                    if (user && !user.isPremium) {
+                        user.isPremium = true;
+                        localStorage.setItem("user", JSON.stringify(user));
+                        window.dispatchEvent(new Event("storage"));
+                    }
                 }
             } catch (err) {
                 console.error("Error checking premium status:", err);
@@ -200,7 +216,7 @@ export default function PremiumGallery() {
                     break;
                 case 'manual':
                 case 'email':
-                    userId = user?.email;
+                    userId = user?.email || user?._id;
                     break;
                 default:
                     console.warn("⚠️ Unknown auth method");

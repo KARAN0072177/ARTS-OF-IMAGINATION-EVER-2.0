@@ -4,7 +4,7 @@ dotenv.config();
 import express from 'express';
 import Stripe from 'stripe';
 import PaymentHistory from '../models/PaymentHistory.mjs';
-import { sendReceiptEmail } from './emailService.mjs'; // import the function
+import { sendReceiptEmail } from './emailService.mjs';
 
 const router = express.Router();
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
@@ -29,65 +29,72 @@ router.post('/', express.raw({ type: 'application/json' }), async (req, res) => 
       const metadata = session.metadata || {};
       console.log("📦 Webhook Metadata:", metadata);
 
-      const userId = metadata.userId;
-      const authMethod = metadata.authMethod;
-      const username = metadata.username;
+      const userId = metadata.userId || session.customer_details?.email;
+      const authMethod = metadata.authMethod || 'email';
+      const username = metadata.username || session.customer_details?.name || 'User';
 
-      // ✅ Validate required fields only
-      if (!userId || !authMethod || !username) {
-        console.warn("⚠️ Missing required metadata. Skipping save.");
+      // Validate required identifier
+      if (!userId) {
+        console.warn("⚠️ Missing userId metadata. Skipping save.");
         return res.status(400).send("Missing metadata fields");
       }
 
-      const amount = session.amount_total / 100;
-      const currency = session.currency;
-      const email = session.customer_details?.email || undefined;
+      const amount = (session.amount_total || 5000) / 100;
+      const currency = session.currency || 'usd';
+      const email = session.customer_details?.email || metadata.email || undefined;
 
       let receipt_url = null;
 
       if (session.payment_intent) {
-        // Get the payment intent
-        const intent = await stripe.paymentIntents.retrieve(session.payment_intent, {
-          expand: ['charges.data'] // Expand charges to get charge details
-        });
+        try {
+          const intent = await stripe.paymentIntents.retrieve(session.payment_intent, {
+            expand: ['latest_charge']
+          });
 
-        // Check for latest charge
-        if (intent.latest_charge) {
-          // Retrieve the charge using latest_charge
-          const charge = await stripe.charges.retrieve(intent.latest_charge);
+          if (intent.latest_charge) {
+            const charge = typeof intent.latest_charge === 'object'
+              ? intent.latest_charge
+              : await stripe.charges.retrieve(intent.latest_charge);
 
-          // If charge data is found, retrieve the receipt_url
-          if (charge && charge.receipt_url) {
-            receipt_url = charge.receipt_url;
-            console.log("💳 Receipt URL from latest charge:", receipt_url);
-          } else {
-            console.warn('⚠️ No receipt URL found in the charge.');
+            if (charge && charge.receipt_url) {
+              receipt_url = charge.receipt_url;
+              console.log("💳 Receipt URL from latest charge:", receipt_url);
+            } else {
+              console.warn('⚠️ No receipt URL found in the charge.');
+            }
           }
-        } else {
-          console.warn('⚠️ No latest_charge found in the payment intent.');
+        } catch (piErr) {
+          console.warn("Could not retrieve payment intent in webhook:", piErr.message);
         }
       }
 
-      // Save payment record (including receipt_url)
-      const newRecord = new PaymentHistory({
-        userId,
-        authMethod,
-        username,
-        email, // 👈 optional
-        amount,
-        currency,
-        stripeSessionId: session.id,
-        receipt_url,
-        product: 'Premium Access'
-      });
+      // Check if already saved
+      let existingRecord = await PaymentHistory.findOne({ stripeSessionId: session.id });
+      if (!existingRecord) {
+        existingRecord = new PaymentHistory({
+          userId,
+          authMethod,
+          username,
+          email,
+          amount,
+          currency,
+          stripeSessionId: session.id,
+          receipt_url: receipt_url || '',
+          product: 'Premium Access'
+        });
+        await existingRecord.save();
+        console.log('✅ Payment history saved successfully from webhook.');
+      } else if (receipt_url && !existingRecord.receipt_url) {
+        existingRecord.receipt_url = receipt_url;
+        await existingRecord.save();
+      }
 
-      await newRecord.save();
-      console.log('✅ Payment history saved successfully.');
-
-      // Send the payment receipt email to the user
+      // Send payment receipt email
       if (email && receipt_url) {
         console.log('Sending receipt email...');
-        await sendReceiptEmail(email, username, amount, currency, receipt_url);
+        await sendReceiptEmail(email, username, amount, currency, receipt_url).catch((e) =>
+          console.error("Receipt email error:", e.message)
+        );
       }
 
     } catch (err) {

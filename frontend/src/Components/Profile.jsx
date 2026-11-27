@@ -29,7 +29,7 @@ const getStoredUserId = (user, method) => {
       return user.discordId;
     case "manual":
     case "email":
-      return user.email;
+      return user.email || user._id;
     default:
       return null;
   }

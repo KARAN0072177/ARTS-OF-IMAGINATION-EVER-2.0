@@ -20,29 +20,42 @@ const PurchaseHistory = () => {
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState("all");
 
-  const user = JSON.parse(localStorage.getItem("user"));
-  const authMethod = localStorage.getItem("loginMethod");
+  const rawUser = localStorage.getItem("user");
+  const user = rawUser ? JSON.parse(rawUser) : null;
+  const authMethod = localStorage.getItem("loginMethod") || (user?.email ? "email" : null);
   const userId =
     authMethod === "google"
-      ? user?.googleId
+      ? (user?.googleId || user?.email)
       : authMethod === "github"
-        ? user?.githubId
+        ? (user?.githubId || user?.email)
         : authMethod === "discord"
-          ? user?.discordId
-          : user?.email;
+          ? (user?.discordId || user?.email)
+          : (user?.email || user?._id);
 
   useEffect(() => {
     const fetchHistory = async () => {
       try {
         const response = await axios.get(
-          `${import.meta.env.VITE_API_URL}/api/payments/history/${authMethod}/${userId}`
+          `${import.meta.env.VITE_API_URL}/api/payments/history/${authMethod}/${encodeURIComponent(userId)}`
         );
         // Ensure all entries have a status, defaulting to "succeeded"
-        const processedHistory = response.data.map(item => ({
+        const processedHistory = (response.data || []).map(item => ({
           ...item,
           status: item.status || "succeeded"
         }));
         setHistory(processedHistory);
+
+        // Sync premium status to localStorage if user has a valid purchase
+        if (processedHistory.length > 0 && user && !user.isPremium) {
+          const hasPremium = processedHistory.some(
+            p => (p.product === 'Premium Access' || !p.product) && (p.status === 'succeeded' || !p.status)
+          );
+          if (hasPremium) {
+            user.isPremium = true;
+            localStorage.setItem("user", JSON.stringify(user));
+            window.dispatchEvent(new Event("storage"));
+          }
+        }
       } catch (err) {
         console.error("⚠️ Error fetching payment history:", err);
       } finally {
@@ -52,6 +65,8 @@ const PurchaseHistory = () => {
 
     if (authMethod && userId) {
       fetchHistory();
+    } else {
+      setLoading(false);
     }
   }, [authMethod, userId]);
 
