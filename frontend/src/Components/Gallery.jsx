@@ -287,6 +287,18 @@ const Gallery = () => {
           content="Explore the ARTS OF IMAGINATION EVER digital art gallery. Browse, like, share, and download high-resolution artworks across curated categories."
         />
         <meta name="twitter:image" content="https://aoieworld.com/imgs/background.jpg" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "Art Gallery | ARTS OF IMAGINATION EVER",
+            "description": "Explore the ARTS OF IMAGINATION EVER digital art gallery. Browse, like, share, and download high-resolution artworks across curated categories.",
+            "url": "https://aoieworld.com/gallery",
+            "isPartOf": {
+              "@id": "https://aoieworld.com/#website"
+            }
+          })}
+        </script>
       </Helmet>
 
       <main className="min-h-screen bg-black text-[#E5E7EB]">

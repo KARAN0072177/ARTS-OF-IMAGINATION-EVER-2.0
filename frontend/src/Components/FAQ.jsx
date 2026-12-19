@@ -64,6 +64,20 @@ const FAQ = () => {
           content="Find answers to common questions about ARTS OF IMAGINATION EVER, uploading digital art, community features, and premium membership access."
         />
         <meta name="twitter:image" content="https://aoieworld.com/imgs/background.jpg" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": faqItems.map((item) => ({
+              "@type": "Question",
+              "name": item.question,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": item.answer
+              }
+            }))
+          })}
+        </script>
       </Helmet>
 
       <div className="relative min-h-screen bg-gradient-to-b from-[#0A0F1F] to-[#050914] overflow-hidden">
