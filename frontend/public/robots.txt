@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+# Block admin and internal auth callback routes from indexing
+Disallow: /admin-login
+Disallow: /admin-panel
+Disallow: /admin-history
+Disallow: /admin-data
+Disallow: /admin-logout
+Disallow: /puploads
+Disallow: /google-success
+Disallow: /github-success
+Disallow: /discord-success
+Disallow: /payment/success
+Disallow: /payment/cancel
+Disallow: /otp
+Disallow: /username-otp
+Disallow: /newpass
+Disallow: /set-username
+
+Sitemap: https://aoieworld.com/sitemap.xml

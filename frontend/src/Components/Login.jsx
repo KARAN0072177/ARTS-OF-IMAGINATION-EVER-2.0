@@ -100,10 +100,27 @@ function Login() {
     <>
       <Helmet>
         <title>Login | ARTS OF IMAGINATION EVER</title>
-        <meta name="description" content="Log in to your ARTS OF IMAGINATION EVER account to access premium artwork and your personalized gallery." />
+        <meta
+          name="description"
+          content="Sign in to your ARTS OF IMAGINATION EVER account via email, Google, GitHub, or Discord to save likes, manage your profile, and unlock premium art."
+        />
+        <link rel="canonical" href="https://aoieworld.com/login" />
+        <meta property="og:site_name" content="ARTS OF IMAGINATION EVER" />
         <meta property="og:title" content="Login | ARTS OF IMAGINATION EVER" />
-        <meta property="og:description" content="Log in to your ARTS OF IMAGINATION EVER account to access premium artwork and your personalized gallery." />
+        <meta
+          property="og:description"
+          content="Sign in to your ARTS OF IMAGINATION EVER account via email, Google, GitHub, or Discord to save likes, manage your profile, and unlock premium art."
+        />
         <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://aoieworld.com/login" />
+        <meta property="og:image" content="https://aoieworld.com/imgs/background.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Login | ARTS OF IMAGINATION EVER" />
+        <meta
+          name="twitter:description"
+          content="Sign in to your ARTS OF IMAGINATION EVER account via email, Google, GitHub, or Discord to save likes, manage your profile, and unlock premium art."
+        />
+        <meta name="twitter:image" content="https://aoieworld.com/imgs/background.jpg" />
       </Helmet>
 
       <div className="relative min-h-screen bg-gradient-to-br from-black to-[#0A0F1F] overflow-hidden">

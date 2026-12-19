@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaChevronDown, FaChevronUp, FaQuestionCircle, FaStar, FaRocket, FaLightbulb } from 'react-icons/fa';
 import Particles from 'react-tsparticles';
@@ -39,7 +40,33 @@ const FAQ = () => {
   ];
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-[#0A0F1F] to-[#050914] overflow-hidden">
+    <>
+      <Helmet>
+        <title>Frequently Asked Questions (FAQ) | ARTS OF IMAGINATION EVER</title>
+        <meta
+          name="description"
+          content="Find answers to common questions about ARTS OF IMAGINATION EVER, uploading digital art, community features, and premium membership access."
+        />
+        <link rel="canonical" href="https://aoieworld.com/faq" />
+        <meta property="og:site_name" content="ARTS OF IMAGINATION EVER" />
+        <meta property="og:title" content="Frequently Asked Questions (FAQ) | ARTS OF IMAGINATION EVER" />
+        <meta
+          property="og:description"
+          content="Find answers to common questions about ARTS OF IMAGINATION EVER, uploading digital art, community features, and premium membership access."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://aoieworld.com/faq" />
+        <meta property="og:image" content="https://aoieworld.com/imgs/background.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Frequently Asked Questions (FAQ) | ARTS OF IMAGINATION EVER" />
+        <meta
+          name="twitter:description"
+          content="Find answers to common questions about ARTS OF IMAGINATION EVER, uploading digital art, community features, and premium membership access."
+        />
+        <meta name="twitter:image" content="https://aoieworld.com/imgs/background.jpg" />
+      </Helmet>
+
+      <div className="relative min-h-screen bg-gradient-to-b from-[#0A0F1F] to-[#050914] overflow-hidden">
       {/* Enhanced Particles Background */}
       <div className="absolute inset-0 z-0">
         <Particles
@@ -286,6 +313,7 @@ const FAQ = () => {
         />
       </div>
     </div>
+    </>
   );
 };
 

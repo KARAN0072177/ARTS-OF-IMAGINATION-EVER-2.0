@@ -265,11 +265,28 @@ const Gallery = () => {
   return (
     <>
       <Helmet>
-        <title>Gallery | ARTS OF IMAGINATION EVER</title>
-        <meta name="description" content="Explore our exclusive collection of stunning artworks in the gallery." />
-        <meta property="og:title" content="Gallery | ARTS OF IMAGINATION EVER" />
-        <meta property="og:description" content="Explore our exclusive collection of stunning artworks in the gallery." />
+        <title>Art Gallery | ARTS OF IMAGINATION EVER</title>
+        <meta
+          name="description"
+          content="Explore the ARTS OF IMAGINATION EVER digital art gallery. Browse, like, share, and download high-resolution artworks across curated categories."
+        />
+        <link rel="canonical" href="https://aoieworld.com/gallery" />
+        <meta property="og:site_name" content="ARTS OF IMAGINATION EVER" />
+        <meta property="og:title" content="Art Gallery | ARTS OF IMAGINATION EVER" />
+        <meta
+          property="og:description"
+          content="Explore the ARTS OF IMAGINATION EVER digital art gallery. Browse, like, share, and download high-resolution artworks across curated categories."
+        />
         <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://aoieworld.com/gallery" />
+        <meta property="og:image" content="https://aoieworld.com/imgs/background.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Art Gallery | ARTS OF IMAGINATION EVER" />
+        <meta
+          name="twitter:description"
+          content="Explore the ARTS OF IMAGINATION EVER digital art gallery. Browse, like, share, and download high-resolution artworks across curated categories."
+        />
+        <meta name="twitter:image" content="https://aoieworld.com/imgs/background.jpg" />
       </Helmet>
 
       <main className="min-h-screen bg-black text-[#E5E7EB]">

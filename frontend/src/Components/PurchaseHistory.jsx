@@ -77,9 +77,38 @@ const PurchaseHistory = () => {
   // Count successful payments (status === "succeeded")
   const successfulPaymentsCount = history.filter(item => item.status === "succeeded").length;
 
+  const pageMeta = (
+    <Helmet>
+      <title>Purchase History &amp; Receipts | ARTS OF IMAGINATION EVER</title>
+      <meta
+        name="description"
+        content="View your purchase history, transaction details, and Stripe payment receipts for premium memberships on ARTS OF IMAGINATION EVER."
+      />
+      <link rel="canonical" href="https://aoieworld.com/phistory" />
+      <meta property="og:site_name" content="ARTS OF IMAGINATION EVER" />
+      <meta property="og:title" content="Purchase History & Receipts | ARTS OF IMAGINATION EVER" />
+      <meta
+        property="og:description"
+        content="View your purchase history, transaction details, and Stripe payment receipts for premium memberships on ARTS OF IMAGINATION EVER."
+      />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content="https://aoieworld.com/phistory" />
+      <meta property="og:image" content="https://aoieworld.com/imgs/background.jpg" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content="Purchase History & Receipts | ARTS OF IMAGINATION EVER" />
+      <meta
+        name="twitter:description"
+        content="View your purchase history, transaction details, and Stripe payment receipts for premium memberships on ARTS OF IMAGINATION EVER."
+      />
+      <meta name="twitter:image" content="https://aoieworld.com/imgs/background.jpg" />
+    </Helmet>
+  );
+
   if (loading) {
     return (
-      <div className="flex justify-center items-center h-64">
+      <>
+        {pageMeta}
+        <div className="flex justify-center items-center h-64">
         <motion.div
           animate={{
             rotate: 360,
@@ -93,12 +122,15 @@ const PurchaseHistory = () => {
           className="w-16 h-16 border-4 border-teal-400 border-t-transparent rounded-full"
         />
       </div>
+      </>
     );
   }
 
   if (history.length === 0) {
     return (
-      <div className="max-w-xl mx-auto text-center py-12 px-6 mt-24">
+      <>
+        {pageMeta}
+        <div className="max-w-xl mx-auto text-center py-12 px-6 mt-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -122,18 +154,13 @@ const PurchaseHistory = () => {
           </motion.button>
         </motion.div>
       </div>
+      </>
     );
   }
 
   return (
     <>
-      <Helmet>
-        <title>Purchase History | ARTS OF IMAGINATION EVER</title>
-        <meta name="description" content="View your purchase history on ARTS OF IMAGINATION EVER. Check the details of your past transactions and premium image downloads." />
-        <meta property="og:title" content="Purchase History | ARTS OF IMAGINATION EVER" />
-        <meta property="og:description" content="View your purchase history on ARTS OF IMAGINATION EVER. Check the details of your past transactions and premium image downloads." />
-        <meta property="og:type" content="website" />
-      </Helmet>
+      {pageMeta}
 
       <div className="min-h-screen bg-gradient-to-br from-gray-900 via-[#0f0f0f] to-gray-900 py-12 px-4 sm:px-6 lg:px-8 mt-16">
         <motion.div
